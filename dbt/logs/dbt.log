@@ -1,0 +1,185 @@
+[0m14:01:51.302054 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c153c9010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c154bf110>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c154bf890>]}
+
+
+============================== 14:01:51.311075 | 8973ea5e-2ac9-413b-8041-a310cde4b064 ==============================
+[0m14:01:51.311075 [info ] [MainThread]: Running with dbt=1.11.10
+[0m14:01:51.312879 [debug] [MainThread]: running dbt with arguments {'use_experimental_parser': 'False', 'introspect': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'printer_width': '80', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'debug': 'False', 'use_colors': 'True', 'empty': 'None', 'static_parser': 'True', 'version_check': 'True', 'write_json': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'warn_error': 'None', 'invocation_command': 'dbt debug', 'no_print': 'None', 'profiles_dir': '/usr/app', 'log_path': '/usr/app/logs', 'log_cache_events': 'False'}
+[0m14:01:51.336613 [info ] [MainThread]: dbt version: 1.11.10
+[0m14:01:51.337649 [info ] [MainThread]: python version: 3.11.15
+[0m14:01:51.338516 [info ] [MainThread]: python path: /usr/local/bin/python3.11
+[0m14:01:51.339430 [info ] [MainThread]: os info: Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+[0m14:01:51.425586 [info ] [MainThread]: Using profiles dir at /usr/app
+[0m14:01:51.427023 [info ] [MainThread]: Using profiles.yml file at /usr/app/profiles.yml
+[0m14:01:51.428291 [info ] [MainThread]: Using dbt_project.yml file at /usr/app/dbt_project.yml
+[0m14:01:51.429389 [info ] [MainThread]: adapter type: trino
+[0m14:01:51.430829 [info ] [MainThread]: adapter version: 1.10.1
+[0m14:01:51.533316 [info ] [MainThread]: Configuration:
+[0m14:01:51.534680 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m14:01:51.535938 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m14:01:51.536927 [info ] [MainThread]: Required dependencies:
+[0m14:01:51.537877 [debug] [MainThread]: Executing "git --help"
+[0m14:01:51.554121 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m14:01:51.555022 [debug] [MainThread]: STDERR: "b''"
+[0m14:01:51.555801 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m14:01:51.556655 [info ] [MainThread]: Connection:
+[0m14:01:51.557502 [info ] [MainThread]:   host: trino
+[0m14:01:51.558465 [info ] [MainThread]:   port: 8080
+[0m14:01:51.559230 [info ] [MainThread]:   user: admin
+[0m14:01:51.559983 [info ] [MainThread]:   database: iceberg
+[0m14:01:51.560757 [info ] [MainThread]:   schema: demo
+[0m14:01:51.561456 [info ] [MainThread]:   cert: None
+[0m14:01:51.562309 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m14:01:51.563554 [info ] [MainThread]: Registered adapter: trino=1.10.1
+[0m14:01:51.628974 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m14:01:51.669728 [debug] [MainThread]: Using trino connection "debug"
+[0m14:01:51.670697 [debug] [MainThread]: On debug: select 1 as id
+[0m14:01:51.671575 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m14:01:51.672290 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m14:01:51.673469 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '8973ea5e-2ac9-413b-8041-a310cde4b064', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c15134410>]}
+[0m14:01:52.442039 [debug] [MainThread]: SQL status: SUCCESS in 0.770 seconds
+[0m14:01:52.445262 [debug] [MainThread]: On debug: Close
+[0m14:01:52.447016 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m14:01:52.448280 [info ] [MainThread]: [32mAll checks passed![0m
+[0m14:01:52.451149 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 1.2256144, "process_in_blocks": "103856", "process_kernel_time": 0.46354, "process_mem_max_rss": "117564", "process_out_blocks": "3288", "process_user_time": 1.642032}
+[0m14:01:52.452423 [debug] [MainThread]: Command `dbt debug` succeeded at 14:01:52.452275 after 1.23 seconds
+[0m14:01:52.453311 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m14:01:52.454115 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c15384310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c153873d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d3c15134410>]}
+[0m14:01:52.455001 [debug] [MainThread]: Flushing usage events
+[0m14:01:53.879041 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m14:02:07.410998 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162f44b990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162f503790>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x781631b6eb90>]}
+
+
+============================== 14:02:07.414415 | 7eefe8d2-f157-412b-92d0-679221b087e5 ==============================
+[0m14:02:07.414415 [info ] [MainThread]: Running with dbt=1.11.10
+[0m14:02:07.415669 [debug] [MainThread]: running dbt with arguments {'log_path': '/usr/app/logs', 'introspect': 'True', 'quiet': 'False', 'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'write_json': 'True', 'invocation_command': 'dbt run', 'warn_error': 'None', 'version_check': 'True', 'fail_fast': 'False', 'printer_width': '80', 'log_cache_events': 'False', 'static_parser': 'True', 'profiles_dir': '/usr/app', 'use_colors': 'True', 'indirect_selection': 'eager', 'debug': 'False', 'no_print': 'None', 'target_path': 'None', 'send_anonymous_usage_stats': 'True', 'empty': 'False', 'log_format': 'default', 'use_experimental_parser': 'False'}
+[0m14:02:07.635418 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162f3298d0>]}
+[0m14:02:07.703122 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x781632600550>]}
+[0m14:02:07.704820 [info ] [MainThread]: Registered adapter: trino=1.10.1
+[0m14:02:07.771996 [debug] [MainThread]: checksum: 2f247960199844e016e6a527f21364251736722c6212f4b11e96849fe0fc9e96, vars: {}, profile: , target: , version: 1.11.10
+[0m14:02:07.776284 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m14:02:07.777440 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162ef90350>]}
+[0m14:02:08.795649 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x781631361f50>]}
+[0m14:02:08.864200 [debug] [MainThread]: Wrote artifact WritableManifest to /usr/app/target/manifest.json
+[0m14:02:08.869744 [debug] [MainThread]: Wrote artifact SemanticManifest to /usr/app/target/semantic_manifest.json
+[0m14:02:08.890369 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162da5fb10>]}
+[0m14:02:08.891440 [info ] [MainThread]: Found 1 model, 487 macros
+[0m14:02:08.892508 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162ece3990>]}
+[0m14:02:08.894666 [info ] [MainThread]: 
+[0m14:02:08.895868 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m14:02:08.896881 [info ] [MainThread]: 
+[0m14:02:08.898076 [debug] [MainThread]: Acquiring new trino connection 'master'
+[0m14:02:08.899856 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m14:02:08.939203 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m14:02:08.940402 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.10", "profile_name": "lakehouse", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m14:02:08.941317 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m14:02:08.942233 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m14:02:08.943493 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162ee12610>]}
+[0m14:02:09.951546 [debug] [ThreadPool]: SQL status: SUCCESS in 1.010 seconds
+[0m14:02:09.953609 [debug] [ThreadPool]: On list_iceberg: Close
+[0m14:02:09.955252 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now create_iceberg_demo)
+[0m14:02:09.956622 [debug] [ThreadPool]: Creating schema "database: "iceberg"
+schema: "demo"
+"
+[0m14:02:09.961274 [debug] [ThreadPool]: Using trino connection "create_iceberg_demo"
+[0m14:02:09.962779 [debug] [ThreadPool]: On create_iceberg_demo: /* {"app": "dbt", "dbt_version": "1.11.10", "profile_name": "lakehouse", "target_name": "dev", "connection_name": "create_iceberg_demo"} */
+create schema if not exists "iceberg"."demo"
+[0m14:02:09.963865 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:02:10.233746 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.270 seconds
+[0m14:02:10.237506 [debug] [ThreadPool]: On create_iceberg_demo: COMMIT
+[0m14:02:10.238579 [debug] [ThreadPool]: On create_iceberg_demo: Close
+[0m14:02:10.240833 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_iceberg_demo, now list_iceberg_demo)
+[0m14:02:10.253615 [debug] [ThreadPool]: Using trino connection "list_iceberg_demo"
+[0m14:02:10.255054 [debug] [ThreadPool]: On list_iceberg_demo: /* {"app": "dbt", "dbt_version": "1.11.10", "profile_name": "lakehouse", "target_name": "dev", "connection_name": "list_iceberg_demo"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'demo') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'demo'
+[0m14:02:10.256345 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:02:10.847942 [debug] [ThreadPool]: SQL status: SUCCESS in 0.592 seconds
+[0m14:02:10.849854 [debug] [ThreadPool]: On list_iceberg_demo: ROLLBACK
+[0m14:02:10.850811 [debug] [ThreadPool]: On list_iceberg_demo: Close
+[0m14:02:10.852205 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162cfb4250>]}
+[0m14:02:10.853277 [debug] [MainThread]: On master: COMMIT
+[0m14:02:10.864614 [debug] [Thread-1 (]: Began running node model.lakehouse_project.sales_summary
+[0m14:02:10.866196 [info ] [Thread-1 (]: 1 of 1 START sql table model demo.sales_summary ................................ [RUN]
+[0m14:02:10.867763 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_iceberg_demo, now model.lakehouse_project.sales_summary)
+[0m14:02:10.868805 [debug] [Thread-1 (]: Began compiling node model.lakehouse_project.sales_summary
+[0m14:02:10.871483 [debug] [Thread-1 (]: Writing injected SQL for node "model.lakehouse_project.sales_summary"
+[0m14:02:10.883643 [debug] [Thread-1 (]: Began executing node model.lakehouse_project.sales_summary
+[0m14:02:10.953106 [debug] [Thread-1 (]: Writing runtime sql for node "model.lakehouse_project.sales_summary"
+[0m14:02:10.964068 [debug] [Thread-1 (]: Using trino connection "model.lakehouse_project.sales_summary"
+[0m14:02:10.965027 [debug] [Thread-1 (]: On model.lakehouse_project.sales_summary: /* {"app": "dbt", "dbt_version": "1.11.10", "profile_name": "lakehouse", "target_name": "dev", "node_id": "model.lakehouse_project.sales_summary"} */
+
+  
+    
+
+    create table "iceberg"."demo"."sales_summary"
+      
+      
+    as (
+      SELECT
+    product,
+    SUM(amount) AS total_sales
+FROM sales_iceberg
+GROUP BY product
+    )
+[0m14:02:10.965807 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:02:11.075759 [debug] [Thread-1 (]: Trino adapter: Trino query id: 20260515_140210_00004_5vykw
+[0m14:02:11.076956 [debug] [Thread-1 (]: Trino adapter: Trino error: TrinoUserError(type=USER_ERROR, name=TABLE_NOT_FOUND, message="line 13:6: Table 'iceberg.demo.sales_iceberg' does not exist", query_id=20260515_140210_00004_5vykw)
+[0m14:02:11.077887 [debug] [Thread-1 (]: On model.lakehouse_project.sales_summary: ROLLBACK
+[0m14:02:11.078987 [debug] [Thread-1 (]: On model.lakehouse_project.sales_summary: Close
+[0m14:02:11.093206 [debug] [Thread-1 (]: Database Error in model sales_summary (models/sales_summary.sql)
+  TrinoUserError(type=USER_ERROR, name=TABLE_NOT_FOUND, message="line 13:6: Table 'iceberg.demo.sales_iceberg' does not exist", query_id=20260515_140210_00004_5vykw)
+  compiled code at target/run/lakehouse_project/models/sales_summary.sql
+[0m14:02:11.095719 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7eefe8d2-f157-412b-92d0-679221b087e5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162eddb090>]}
+[0m14:02:11.097081 [error] [Thread-1 (]: 1 of 1 ERROR creating sql table model demo.sales_summary ....................... [[31mERROR[0m in 0.23s]
+[0m14:02:11.098234 [debug] [Thread-1 (]: Finished running node model.lakehouse_project.sales_summary
+[0m14:02:11.099253 [debug] [Thread-4 (]: Marking all children of 'model.lakehouse_project.sales_summary' to be skipped because of status 'error'.  Reason: Database Error in model sales_summary (models/sales_summary.sql)
+  TrinoUserError(type=USER_ERROR, name=TABLE_NOT_FOUND, message="line 13:6: Table 'iceberg.demo.sales_iceberg' does not exist", query_id=20260515_140210_00004_5vykw)
+  compiled code at target/run/lakehouse_project/models/sales_summary.sql.
+[0m14:02:11.101573 [debug] [MainThread]: On master: COMMIT
+[0m14:02:11.102619 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m14:02:11.103385 [debug] [MainThread]: Connection 'model.lakehouse_project.sales_summary' was properly closed.
+[0m14:02:11.104024 [info ] [MainThread]: 
+[0m14:02:11.104827 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 2.21 seconds (2.21s).
+[0m14:02:11.106164 [debug] [MainThread]: Command end result
+[0m14:02:11.143421 [debug] [MainThread]: Wrote artifact WritableManifest to /usr/app/target/manifest.json
+[0m14:02:11.148899 [debug] [MainThread]: Wrote artifact SemanticManifest to /usr/app/target/semantic_manifest.json
+[0m14:02:11.157189 [debug] [MainThread]: Wrote artifact RunExecutionResult to /usr/app/target/run_results.json
+[0m14:02:11.158033 [info ] [MainThread]: 
+[0m14:02:11.158954 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m14:02:11.159979 [info ] [MainThread]: 
+[0m14:02:11.161010 [error] [MainThread]: [31mFailure in model sales_summary (models/sales_summary.sql)[0m
+[0m14:02:11.162192 [error] [MainThread]:   Database Error in model sales_summary (models/sales_summary.sql)
+  TrinoUserError(type=USER_ERROR, name=TABLE_NOT_FOUND, message="line 13:6: Table 'iceberg.demo.sales_iceberg' does not exist", query_id=20260515_140210_00004_5vykw)
+  compiled code at target/run/lakehouse_project/models/sales_summary.sql
+[0m14:02:11.163337 [info ] [MainThread]: 
+[0m14:02:11.164496 [info ] [MainThread]:   compiled code at target/compiled/lakehouse_project/models/sales_summary.sql
+[0m14:02:11.165684 [info ] [MainThread]: 
+[0m14:02:11.167575 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 TOTAL=1
+[0m14:02:11.169742 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 3.8456438, "process_in_blocks": "3664", "process_kernel_time": 0.279096, "process_mem_max_rss": "131104", "process_out_blocks": "120", "process_user_time": 2.88267}
+[0m14:02:11.170811 [debug] [MainThread]: Command `dbt run` failed at 14:02:11.170683 after 3.85 seconds
+[0m14:02:11.171655 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162f32a290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78162f4f42d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x781634028890>]}
+[0m14:02:11.172416 [debug] [MainThread]: Flushing usage events
+[0m14:02:12.374792 [debug] [MainThread]: An error was encountered while trying to flush usage events

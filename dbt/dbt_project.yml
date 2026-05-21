@@ -1,0 +1,7 @@
+name: lakehouse_project
+version: '1.0'
+profile: lakehouse
+
+models:
+  lakehouse_project:
+    materialized: table
