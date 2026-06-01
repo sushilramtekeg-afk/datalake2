@@ -1,0 +1,38 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: ranger-solr
+  name: ranger-solr
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: ranger-solr
+  template:
+    metadata:
+      labels:
+        io.kompose.service: ranger-solr
+    spec:
+      containers:
+        - args:
+            - solr-precreate
+            - ranger_audits
+            - /opt/solr/server/solr/configsets/ranger_audits/
+          image: ' '
+          name: ranger-solr
+          ports:
+            - containerPort: 8983
+              protocol: TCP
+      hostname: ranger-solr.rangernw
+      restartPolicy: Always
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - ranger-solr
+        from:
+          kind: ImageStreamTag
+          name: ranger-solr:2.8.0
+      type: ImageChange

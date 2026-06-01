@@ -1,0 +1,36 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: solr
+  name: solr
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: solr
+  template:
+    metadata:
+      labels:
+        io.kompose.service: solr
+    spec:
+      containers:
+        - args:
+            - solr-precreate
+            - atlas
+          image: ' '
+          name: solr
+          ports:
+            - containerPort: 8983
+              protocol: TCP
+      restartPolicy: Always
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - solr
+        from:
+          kind: ImageStreamTag
+          name: solr:8.11
+      type: ImageChange

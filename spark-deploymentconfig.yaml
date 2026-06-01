@@ -1,0 +1,35 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: spark
+  name: spark
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: spark
+  template:
+    metadata:
+      labels:
+        io.kompose.service: spark
+    spec:
+      containers:
+        - image: ' '
+          name: spark
+          ports:
+            - containerPort: 4040
+              protocol: TCP
+          stdin: true
+          tty: true
+      restartPolicy: Always
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - spark
+        from:
+          kind: ImageStreamTag
+          name: spark:latest
+      type: ImageChange

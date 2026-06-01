@@ -1,0 +1,47 @@
+apiVersion: v1
+data:
+  iceberg.properties: |-
+    # connector.name=iceberg
+
+    # iceberg.catalog.type=hadoop
+
+    # hive.s3.endpoint=http://minio:9000
+    # hive.s3.aws-access-key=admin
+    # hive.s3.aws-secret-key=password123
+    # hive.s3.path-style-access=true
+
+    # iceberg.file-format=PARQUET
+    # warehouse=s3a://warehouse/
+
+
+    # connector.name=iceberg
+    # iceberg.catalog.type=hadoop
+
+    # fs.native-s3.enabled=true
+    # s3.endpoint=http://minio:9000
+    # s3.region=us-east-1
+    # s3.aws-access-key=admin
+    # s3.aws-secret-key=password123
+    # s3.path-style-access=true
+
+    # hive.metastore.catalog.dir=s3://warehouse/
+
+
+    connector.name=iceberg
+
+    iceberg.catalog.type=nessie
+    iceberg.nessie-catalog.uri=http://nessie:19120/api/v1
+    iceberg.nessie-catalog.ref=main
+    iceberg.nessie-catalog.default-warehouse-dir=s3://warehouse/
+
+    fs.native-s3.enabled=true
+    s3.endpoint=http://minio:9000
+    s3.region=us-east-1
+    s3.path-style-access=true
+    s3.aws-access-key=admin
+    s3.aws-secret-key=password123
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: trino
+  name: trino-cm0

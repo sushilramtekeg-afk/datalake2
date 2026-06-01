@@ -1,0 +1,16 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  labels:
+    io.kompose.service: nifi
+  name: nifi
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+    - from:
+        kind: DockerImage
+        name: apache/nifi:1.28.1
+      name: 1.28.1
+      referencePolicy:
+        type: ""

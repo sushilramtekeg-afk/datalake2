@@ -1,0 +1,41 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: ranger-admin
+  name: ranger-admin
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: ranger-admin
+  template:
+    metadata:
+      labels:
+        io.kompose.service: ranger-admin
+    spec:
+      containers:
+        - env:
+            - name: POSTGRES_PASSWORD
+              value: rangerR0cks!
+            - name: RANGER_DB_PASSWORD
+              value: rangerR0cks!
+            - name: RANGER_DB_USER
+              value: rangeradmin
+          image: ' '
+          name: ranger-admin
+          ports:
+            - containerPort: 6080
+              protocol: TCP
+      hostname: ranger-admin.rangernw
+      restartPolicy: Always
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - ranger-admin
+        from:
+          kind: ImageStreamTag
+          name: ranger-admin:2.8.0
+      type: ImageChange

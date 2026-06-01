@@ -1,0 +1,42 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: trino
+  name: trino
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: trino
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: trino
+    spec:
+      containers:
+        - image: ' '
+          name: trino
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /etc/trino/catalog
+              name: trino-cm0
+      restartPolicy: Always
+      volumes:
+        - configMap:
+            name: trino-cm0
+          name: trino-cm0
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - trino
+        from:
+          kind: ImageStreamTag
+          name: trino:latest
+      type: ImageChange

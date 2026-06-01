@@ -1,0 +1,36 @@
+apiVersion: v1
+data:
+  .user.yml: |
+    id: cb8a6301-b4dd-4214-9bd4-fda0b077c3e1
+  Dockerfile: |
+    FROM python:3.11
+
+    RUN pip install dbt-trino
+
+    WORKDIR /usr/app
+  dbt_project.yml: |-
+    name: lakehouse_project
+    version: '1.0'
+    profile: lakehouse
+
+    models:
+      lakehouse_project:
+        materialized: table
+  profiles.yml: |-
+    lakehouse:
+      target: dev
+      outputs:
+        dev:
+          type: trino
+          method: none
+          host: trino
+          port: 8080
+          user: admin
+          database: iceberg
+          schema: demo
+          threads: 1
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: dbt
+  name: dbt-cm0

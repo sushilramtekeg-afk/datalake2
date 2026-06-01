@@ -1,0 +1,33 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: nessie
+  name: nessie
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: nessie
+  template:
+    metadata:
+      labels:
+        io.kompose.service: nessie
+    spec:
+      containers:
+        - image: ' '
+          name: nessie
+          ports:
+            - containerPort: 19120
+              protocol: TCP
+      restartPolicy: Always
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - nessie
+        from:
+          kind: ImageStreamTag
+          name: nessie:latest
+      type: ImageChange

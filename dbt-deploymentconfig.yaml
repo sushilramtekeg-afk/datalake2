@@ -1,0 +1,42 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: dbt
+  name: dbt
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: dbt
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: dbt
+    spec:
+      containers:
+        - image: ' '
+          name: dbt
+          stdin: true
+          tty: true
+          volumeMounts:
+            - mountPath: /usr/app
+              name: dbt-cm0
+          workingDir: /usr/app
+      restartPolicy: Always
+      volumes:
+        - configMap:
+            name: dbt-cm0
+          name: dbt-cm0
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - dbt
+        from:
+          kind: ImageStreamTag
+          name: dbt:latest
+      type: ImageChange

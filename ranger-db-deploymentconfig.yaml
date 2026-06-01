@@ -1,0 +1,50 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: ranger-db
+  name: ranger-db
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: ranger-db
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: ranger-db
+    spec:
+      containers:
+        - env:
+            - name: POSTGRES_PASSWORD
+              value: rangerR0cks!
+            - name: RANGER_DB_PASSWORD
+              value: rangerR0cks!
+            - name: RANGER_DB_USER
+              value: rangeradmin
+          image: ' '
+          name: ranger-db
+          ports:
+            - containerPort: 5432
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data
+              name: ranger-db-data
+      hostname: ranger-db.rangernw
+      restartPolicy: Always
+      volumes:
+        - name: ranger-db-data
+          persistentVolumeClaim:
+            claimName: ranger-db-data
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - ranger-db
+        from:
+          kind: ImageStreamTag
+          name: ranger-db:2.8.0
+      type: ImageChange

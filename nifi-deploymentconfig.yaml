@@ -1,0 +1,59 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: nifi
+  name: nifi
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: nifi
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: nifi
+    spec:
+      containers:
+        - env:
+            - name: NIFI_WEB_HTTPS_PORT
+              value: "8443"
+            - name: SINGLE_USER_CREDENTIALS_PASSWORD
+              value: Admin@123456
+            - name: SINGLE_USER_CREDENTIALS_USERNAME
+              value: admin
+          image: ' '
+          name: nifi
+          ports:
+            - containerPort: 8443
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /opt/nifi/nifi-current/data
+              name: nifi-data
+            - mountPath: /opt/nifi/nifi-current/logs
+              name: nifi-logs
+            - mountPath: /opt/nifi/input
+              name: nifi-claim2
+      restartPolicy: Always
+      volumes:
+        - name: nifi-data
+          persistentVolumeClaim:
+            claimName: nifi-data
+        - name: nifi-logs
+          persistentVolumeClaim:
+            claimName: nifi-logs
+        - name: nifi-claim2
+          persistentVolumeClaim:
+            claimName: nifi-claim2
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - nifi
+        from:
+          kind: ImageStreamTag
+          name: nifi:1.28.1
+      type: ImageChange

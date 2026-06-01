@@ -1,0 +1,45 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  labels:
+    io.kompose.service: atlas
+  name: atlas
+spec:
+  replicas: 1
+  selector:
+    io.kompose.service: atlas
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: atlas
+    spec:
+      containers:
+        - env:
+            - name: ATLAS_SERVER_OPTS
+              value: -Xms2g -Xmx2g
+          image: ' '
+          name: atlas
+          ports:
+            - containerPort: 21000
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /opt/apache-atlas/conf/atlas-application.properties
+              name: atlas-claim0
+      restartPolicy: Always
+      volumes:
+        - name: atlas-claim0
+          persistentVolumeClaim:
+            claimName: atlas-claim0
+  test: false
+  triggers:
+    - type: ConfigChange
+    - imageChangeParams:
+        automatic: true
+        containerNames:
+          - atlas
+        from:
+          kind: ImageStreamTag
+          name: atlas:2.3.0
+      type: ImageChange
